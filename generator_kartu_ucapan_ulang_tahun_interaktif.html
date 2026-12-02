@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun — Kejutan Spesial Untukmu</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              royal: {
+                950: '#12071f',
+                900: '#1e0b36',
+                800: '#2d1150',
+                700: '#431a75',
+                500: '#7c3aed',
+                300: '#c4b5fd',
+                100: '#ede9fe',
+              },
+              gold: {
+                300: '#fde68a',
+                400: '#f59e0b',
+                500: '#d97706',
+                rose: '#f4a2b8',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Pengaturan Dasar & Fallback Mandiri (Tetap rapi walau CDN lambat) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 20%, #34135c 0%, #1b0933 55%, #0f041c 100%);
+      color: #f8f5ff;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    /* Efek Glassmorphism */
+    .glass-card {
+      background: rgba(36, 15, 64, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(233, 213, 255, 0.2);
+      box-shadow: 0 25px 60px -15px rgba(8, 2, 18, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Styling Input Form Creator Studio */
+    .studio-input {
+      width: 100%;
+      background: rgba(18, 7, 31, 0.72);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      border-radius: 14px;
+      padding: 12px 15px;
+      color: #f8f5ff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .studio-input:focus {
+      border-color: #fde68a;
+      box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.18);
+    }
+
+    .studio-input::placeholder {
+      color: rgba(196, 181, 253, 0.45);
+    }
+
+    /* Animasi Partikel Cahaya Melayang */
+    @keyframes floatSparkle {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-28px) scale(1.25);
+        opacity: 0.85;
+      }
+    }
+
+    .sparkle-dot {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, #fde68a 0%, rgba(196, 181, 253, 0.2) 70%, transparent 100%);
+      animation: floatSparkle var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      z-index: 1;
+    }
+
+    /* ================= AMPLOP 3D INTERAKTIF ================= */
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(340px, 88vw);
+      height: min(230px, 60vw);
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    /* Badan Belakang Amplop */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #3b1668, #240b42);
+      border-radius: 16px;
+      box-shadow: 0 24px 50px rgba(6, 1, 14, 0.8), 0 0 35px rgba(168, 85, 247, 0.28);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      z-index: 1;
+    }
+
+    /* Kartu Surat di Dalam Amplop */
+    .envelope-letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #fffdf9 0%, #f5edff 100%);
+      border-radius: 12px;
+      padding: 18px 16px;
+      color: #2e1065;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+    }
+
+    /* Lipatan Depan Amplop (Kiri, Kanan, Bawah) */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #52208c 0%, #371363 100%);
+      clip-path: polygon(0 0, 52% 55%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #4b1c82 0%, #311059 100%);
+      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(0deg, #2b0d4f 0%, #481a7d 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 16px 16px;
+      pointer-events: none;
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Tutup Atas Amplop */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62%;
+      background: linear-gradient(180deg, #6327a8 0%, #431775 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+      z-index: 5;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Segel Lilin Emas (Wax Seal) */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706 62%, #92400e 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.65);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      border: 2px solid rgba(254, 243, 199, 0.55);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(251, 191, 36, 0.45);
+      }
+      50% {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 12px rgba(251, 191, 36, 0);
+      }
+    }
+
+    .wax-seal-pulse {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    /* Keadaan Amplop Terbuka */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.6);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .envelope-letter {
+      transform: translateY(-68%);
+    }
+
+    /* Kursor Efek Mengetik */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #fde68a;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Kartu Polaroid Kenangan */
+    .polaroid-card {
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+      padding: 12px 12px 22px 12px;
+      border-radius: 14px;
+      box-shadow: 0 15px 35px rgba(10, 3, 22, 0.55);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 45px rgba(168, 85, 247, 0.38);
+      z-index: 10;
+    }
+
+    /* Animasi Muncul Galeri */
+    .gallery-hidden {
+      opacity: 0;
+      transform: translateY(36px);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .gallery-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: 3000px;
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tombol Musik Berputar saat Aktif */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-music {
+      animation: slowSpin 8s linear infinite;
+    }
+
+    /* Toast Notifikasi Halus */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 60;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="relative selection:bg-purple-500 selection:text-white">
+
+  <!-- Canvas Hujan Kelopak Bunga Warna-Warni -->
+  <canvas id="flowerCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Kontainer Partikel Cahaya Latar Belakang -->
+  <div id="sparklesContainer" aria-hidden="true"></div>
+
+  <!-- Elemen Audio MP3 Opsional (Jika Pembuat Memasukkan Link MP3) -->
+  <audio id="customMp3Audio" loop preload="none" crossorigin="anonymous"></audio>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastMessage" class="toast-banner glass-card px-5 py-3 rounded-full text-sm font-medium text-amber-200 border border-amber-300/40 shadow-2xl">
+    Link berhasil disalin!
+  </div>
+
+  <!-- Tombol Kontrol Audio (Pojok Kanan Atas) -->
+  <button
+    id="audioToggleBtn"
+    type="button"
+    aria-label="Putar atau hentikan musik latar"
+    class="hidden-view fixed top-4 right-4 z-40 glass-card px-4 py-2.5 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-medium text-purple-100 hover:border-amber-300/60 transition-all shadow-lg active:scale-95"
+  >
+    <span id="musicDisc" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 to-purple-500 text-royal-950 font-bold text-xs">
+      ♪
+    </span>
+    <span id="audioStatusText">Musik Menyala</span>
+  </button>
+
+  <!-- ==================== MODE 1: CREATOR STUDIO (PEMBUAT KARTU) ==================== -->
+  <section id="creatorStage" class="hidden-view relative z-30 min-h-screen px-4 sm:px-6 py-10 sm:py-14">
+    <div class="max-w-2xl mx-auto space-y-7">
+      <!-- Header Studio -->
+      <header class="text-center space-y-2.5">
+        <span class="inline-block px-4 py-1 rounded-full text-xs tracking-widest uppercase bg-purple-900/70 border border-amber-300/35 text-amber-200">
+          ✨ Generator Kartu Ucapan Digital
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-purple-100 to-pink-200 leading-tight">
+          Buat Kejutan Ulang Tahunmu
+        </h1>
+        <p class="text-sm sm:text-base text-purple-200/85 max-w-lg mx-auto">
+          Isi nama penerima, tulis ucapan terbaikmu, pilih musik latar, lalu bagikan tautan kejutannya dalam sekali klik.
+        </p>
+      </header>
+
+      <!-- Form Kustomisasi -->
+      <form id="creatorForm" class="glass-card rounded-3xl p-6 sm:p-9 space-y-6">
+        <!-- 1. Nama Penerima -->
+        <div class="space-y-2">
+          <label for="inputRecipient" class="block text-sm font-semibold text-amber-200">
+            1. Nama Penerima Ucapan
+          </label>
+          <input
+            id="inputRecipient"
+            type="text"
+            maxlength="60"
+            placeholder="Contoh: Alya Putri"
+            class="studio-input"
+            required
+          />
+        </div>
+
+        <!-- 2. Kata-kata / Paragraf Ucapan -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="inputMessage" class="block text-sm font-semibold text-amber-200">
+              2. Kata-Kata / Doa Ulang Tahun
+            </label>
+            <span class="text-xs text-purple-300/75">Pisahkan paragraf dengan Enter</span>
+          </div>
+          <textarea
+            id="inputMessage"
+            rows="6"
+            maxlength="1400"
+            class="studio-input leading-relaxed"
+            placeholder="Tulis pesan ulang tahun yang menyentuh di sini..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- 3. Pilihan Musik Latar -->
+        <div class="space-y-3 pt-1">
+          <label for="inputMusicPreset" class="block text-sm font-semibold text-amber-200">
+            3. Pilih Musik Latar
+          </label>
+          <select id="inputMusicPreset" class="studio-input cursor-pointer">
+            <option value="hbd">🎵 Kotak Musik — Happy Birthday (Bawaan)</option>
+            <option value="romantic">🎹 Piano Lembut — Melodi Romantis & Hangat</option>
+            <option value="chimes">🔔 Lonceng Ceria — Perayaan Ulang Tahun</option>
+            <option value="mp3">🔗 Gunakan Link Audio MP3 Sendiri</option>
+          </select>
+
+          <!-- Input URL MP3 (Muncul jika memilih 'mp3') -->
+          <div id="mp3UrlWrapper" class="hidden-view space-y-1.5 pt-1">
+            <input
+              id="inputMp3Url"
+              type="url"
+              placeholder="Tempel link langsung file .mp3 (https://...)"
+              class="studio-input text-sm"
+            />
+            <p class="text-xs text-purple-300/80">
+              *Jika link MP3 gagal dimuat atau diblokir browser, musik akan otomatis beralih ke melodi kotak musik bawaan.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Opsional: Foto Kenangan -->
+        <div class="space-y-3 pt-2 border-t border-purple-300/15">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block text-sm font-semibold text-amber-200">
+              4. Foto Kenangan Polaroid (Opsional, 1–4 Foto)
+            </label>
+            <button
+              id="clearPhotosBtn"
+              type="button"
+              class="text-xs px-3 py-1 rounded-full bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-300/20 transition"
+            >
+              Kosongkan Semua Foto
+            </button>
+          </div>
+          <p class="text-xs text-purple-200/75">
+            Masukkan link URL gambar (https://...) dan keterangan singkatnya. Jika dikosongkan semua, galeri foto tidak akan ditampilkan.
+          </p>
+
+          <div id="photoInputsContainer" class="space-y-3">
+            <!-- Diisi otomatis oleh JS dengan 4 slot foto default -->
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+          <button
+            id="previewCardBtn"
+            type="button"
+            class="w-full sm:w-1/2 py-3.5 px-5 rounded-full bg-purple-900/80 hover:bg-purple-800 border border-purple-300/30 text-purple-100 font-semibold text-sm transition active:scale-95"
+          >
+            👁️ Pratinjau Kartu
+          </button>
+          <button
+            id="generateLinkBtn"
+            type="submit"
+            class="w-full sm:w-1/2 py-3.5 px-5 rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 text-white font-semibold text-sm shadow-lg shadow-purple-950/70 hover:opacity-95 transition active:scale-95"
+          >
+            🔗 Buat & Salin Link Kartu
+          </button>
+        </div>
+      </form>
+
+      <!-- Kotak Hasil Link Siap Bagikan -->
+      <div id="shareResultBox" class="hidden-view glass-card rounded-3xl p-6 sm:p-8 space-y-4 border border-amber-300/40">
+        <div class="flex items-center gap-2.5 text-amber-200 font-semibold text-base">
+          <span>🎉</span>
+          <span>Link Kejutan Siap Dibagikan!</span>
+        </div>
+        <p class="text-xs sm:text-sm text-purple-200/85">
+          Kirimkan tautan di bawah ini ke orang tersayang. Saat dibuka, mereka akan langsung melihat amplop ungu kejutan khusus untuk mereka.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="generatedShareUrl"
+            type="text"
+            readonly
+            class="studio-input text-xs sm:text-sm font-mono bg-royal-950/90 text-amber-100 select-all"
+          />
+          <button
+            id="copyLinkAgainBtn"
+            type="button"
+            class="shrink-0 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-royal-950 font-bold text-xs sm:text-sm transition active:scale-95"
+          >
+            📋 Salin Link
+          </button>
+        </div>
+
+        <div class="pt-1 flex flex-wrap gap-3">
+          <a
+            id="shareWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs sm:text-sm transition active:scale-95"
+          >
+            <span>💬</span>
+            <span>Bagikan ke WhatsApp</span>
+          </a>
+          <button
+            id="openGeneratedLinkBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-purple-800/80 hover:bg-purple-700 text-purple-100 border border-purple-300/25 font-medium text-xs sm:text-sm transition active:scale-95"
+          >
+            <span>🚀</span>
+            <span>Buka Kartu Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODE 2A: AMPLOP INTERAKTIF PENERIMA ==================== -->
+  <main id="envelopeStage" class="hidden-view relative z-30 min-h-screen flex flex-col items-center justify-center px-5 py-10 text-center transition-all duration-700">
+    <!-- Banner Mode Pratinjau (Jika dibuka dari tombol Pratinjau) -->
+    <div id="previewBanner" class="hidden-view fixed top-4 left-4 z-40">
+      <button
+        id="backToStudioBtn"
+        type="button"
+        class="glass-card px-4 py-2 rounded-full text-xs font-medium text-amber-200 border border-amber-300/40 hover:bg-purple-900/80 transition active:scale-95"
+      >
+        ← Kembali Edit
+      </button>
+    </div>
+
+    <!-- Label Penerima -->
+    <div class="mb-7 space-y-2 max-w-md">
+      <span class="inline-block px-4 py-1 rounded-full text-xs tracking-widest uppercase bg-purple-900/60 border border-amber-300/30 text-amber-200">
+        Sebuah Kejutan Kecil
+      </span>
+      <h1 id="envelopeRecipient" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-purple-100 to-pink-200 drop-shadow">
+        Untuk Kamu yang Spesial
+      </h1>
+    </div>
+
+    <!-- Amplop 3D -->
+    <div class="envelope-scene my-2">
+      <div id="envelopeBox" role="button" tabindex="0" aria-label="Buka amplop ucapan ulang tahun" class="envelope-wrapper">
+        <div class="envelope-back"></div>
+
+        <!-- Preview Kartu di Dalam Amplop -->
+        <div class="envelope-letter">
+          <span class="text-xs uppercase tracking-widest text-purple-600 font-semibold">Happy Birthday</span>
+          <p class="font-serif text-lg sm:text-xl font-bold text-purple-950 mt-1">Hari Istimewamu Telah Tiba ✨</p>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Segel Lilin Emas -->
+        <div class="wax-seal wax-seal-pulse">
+          <svg class="w-7 h-7 text-amber-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instruksi Ketuk -->
+    <p id="tapInstruction" class="mt-8 text-sm sm:text-base text-purple-200/90 tracking-wide animate-pulse flex items-center gap-2">
+      <span>✨</span>
+      <span>Ketuk amplop untuk membuka kejutan</span>
+      <span>✨</span>
+    </p>
+  </main>
+
+  <!-- ==================== MODE 2B: UCAPAN & KENANGAN PENERIMA ==================== -->
+  <section id="greetingStage" class="hidden-view relative z-30 min-h-screen flex flex-col items-center justify-start px-4 sm:px-6 pt-16 pb-20">
+    <div class="w-full max-w-2xl mx-auto space-y-10">
+
+      <!-- Kartu Ucapan Utama (Typewriter) -->
+      <article class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Aksen Cahaya Sudut -->
+        <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-purple-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Header Kartu -->
+        <header class="text-center border-b border-purple-300/15 pb-6 mb-7">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amber-300/90 font-medium mb-2">
+            Special Wishes
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-purple-200 leading-tight">
+            Selamat Ulang Tahun
+          </h2>
+          <p id="cardRecipientSubtitle" class="mt-2 font-serif italic text-xl sm:text-2xl text-pink-200/95">
+            Untuk Kamu yang Spesial
+          </p>
+        </header>
+
+        <!-- Area Teks Typewriter -->
+        <div class="min-h-[190px] sm:min-h-[210px] text-purple-50/95 text-base sm:text-lg leading-relaxed space-y-4 font-light">
+          <div id="typedMessageContainer" class="whitespace-pre-line"></div>
+        </div>
+
+        <!-- Footer Kartu & Tombol Lewati -->
+        <div class="mt-7 pt-4 border-t border-purple-300/10 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-purple-300/75 italic">Dengan doa & harapan terbaik 💜</span>
+          <button
+            id="skipTypingBtn"
+            type="button"
+            class="text-xs px-3.5 py-1.5 rounded-full bg-purple-800/60 hover:bg-purple-700/80 text-purple-200 border border-purple-300/20 transition active:scale-95"
+          >
+            Lewati animasi teks →
+          </button>
+        </div>
+      </article>
+
+      <!-- ==================== BAGIAN GALERI FOTO KENANGAN ==================== -->
+      <div id="memoriesSection" class="gallery-hidden space-y-8">
+        <div id="memoriesHeader" class="text-center space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs uppercase tracking-widest bg-amber-400/15 text-amber-200 border border-amber-300/30">
+            Momen & Cerita
+          </span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Potret Kenangan Indah
+          </h3>
+          <p class="text-sm text-purple-200/80 max-w-md mx-auto">
+            Setiap tawa dan langkah kecil yang pernah terlewati selalu layak untuk dirayakan.
+          </p>
+        </div>
+
+        <!-- Grid Foto Polaroid Dinamis -->
+        <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7 px-1">
+          <!-- Dirender dinamis oleh JavaScript sesuai konfigurasi -->
+        </div>
+
+        <!-- Penutup, Tombol Putar Ulang & Buat Ucapan Serupa -->
+        <div class="glass-card rounded-3xl p-7 text-center space-y-5">
+          <p class="font-serif italic text-xl sm:text-2xl text-amber-200">
+            "Sekali lagi, selamat bertambah usia. Teruslah bersinar dengan caramu sendiri."
+          </p>
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              id="replayBtn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 text-white font-medium text-sm shadow-lg shadow-purple-950/60 hover:opacity-95 transition active:scale-95"
+            >
+              ↺ Putar Ulang Kejutan
+            </button>
+            <button
+              id="createOwnCardBtn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-purple-950/80 hover:bg-purple-900 text-amber-200 border border-amber-300/35 font-medium text-sm transition active:scale-95"
+            >
+              ✨ Buat Ucapan Serupa untuk Orang Tersayang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+  <div
+    id="photoModal"
+    class="hidden-view fixed inset-0 z-50 bg-royal-950/90 backdrop-blur-md flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-lg w-full bg-white rounded-2xl p-4 pb-6 shadow-2xl text-center">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Tutup pratinjau foto"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-purple-900 text-white font-bold shadow-lg hover:bg-purple-700 transition"
+      >
+        ✕
+      </button>
+      <img id="modalImage" src="" alt="Perbesaran kenangan" class="w-full max-h-[65vh] object-cover rounded-xl" />
+      <p id="modalCaption" class="mt-4 font-serif italic text-lg text-purple-950 font-semibold px-2"></p>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. KONFIGURASI DEFAULT & DATA APLIKASI
+     * =========================================================================
+     */
+    const DEFAULT_CONFIG = {
+      name: 'Kamu yang Spesial',
+      message: [
+        'Hari ini adalah pengingat indah tentang betapa berharganya kehadiranmu di dunia ini.',
+        'Di usia yang baru ini, semoga setiap langkahmu selalu dipenuhi kesehatan, ketenangan hati, dan kebahagiaan yang tak pernah habis.',
+        'Terima kasih telah menjadi pribadi yang hangat, kuat, dan membawa warna tersendiri bagi orang-orang di sekitarmu.',
+        'Semoga semua doa baik yang diam-diam kamu langitkan, satu per satu menemukan jalannya untuk terwujud tahun ini. Selamat merayakan hari spesialmu! ✨'
+      ].join('\n\n'),
+      musicType: 'hbd', // 'hbd' | 'romantic' | 'chimes' | 'mp3'
+      mp3Url: '',
+      photos: [
+        {
+          url: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
+          caption: 'Awal dari banyak cerita indah ✨'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80',
+          caption: 'Tawa yang selalu hangat dikenang 🌸'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=800&q=80',
+          caption: 'Semoga semua harapan baik terwujud 🎂'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80',
+          caption: 'Bab baru yang penuh kebahagiaan 💜'
+        }
+      ]
+    };
+
+    let activeCardConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let isPreviewMode = false;
+
+    /**
+     * =========================================================================
+     * 2. ENCODE & DECODE KONFIGURASI KE URL (BASE64 UTF-8 AMAN & RINGKAS)
+     * =========================================================================
+     */
+    function encodeConfigToBase64(configObj) {
+      // Gunakan kunci pendek agar URL tetap ringkas
+      const compactPayload = {
+        n: configObj.name,
+        m: configObj.message,
+        t: configObj.musicType,
+        u: configObj.mp3Url || '',
+        p: (configObj.photos || []).map(item => [item.url, item.caption])
+      };
+      const jsonStr = JSON.stringify(compactPayload);
+      const utf8Bytes = new TextEncoder().encode(jsonStr);
+      let binary = '';
+      for (let i = 0; i < utf8Bytes.length; i++) {
+        binary += String.fromCharCode(utf8Bytes[i]);
+      }
+      // URL-safe Base64
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeConfigFromBase64(encodedStr) {
+      try {
+        let base64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) {
+          base64 += '=';
+        }
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(jsonStr);
+
+        return {
+          name: parsed.n || DEFAULT_CONFIG.name,
+          message: parsed.m || DEFAULT_CONFIG.message,
+          musicType: parsed.t || 'hbd',
+          mp3Url: parsed.u || '',
+          photos: Array.isArray(parsed.p)
+            ? parsed.p
+                .filter(pair => Array.isArray(pair) && pair[0] && pair[0].trim() !== '')
+                .map(pair => ({
+                  url: pair[0].trim(),
+                  caption: (pair[1] || 'Momen spesial ✨').trim()
+                }))
+            : []
+        };
+      } catch (err) {
+        console.warn('Gagal membaca parameter data URL:', err);
+        return null;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. PARTIKEL CAHAYA LATAR BELAKANG & TOAST
+     * =========================================================================
+     */
+    function createBackgroundSparkles() {
+      const container = document.getElementById('sparklesContainer');
+      const count = window.innerWidth < 640 ? 22 : 38;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        const size = Math.random() * 5 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.top = `${Math.random() * 100}vh`;
+        dot.style.setProperty('--dur', `${(Math.random() * 5 + 4).toFixed(1)}s`);
+        dot.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+        container.appendChild(dot);
+      }
+    }
+    createBackgroundSparkles();
+
+    function showToast(text) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 4. SISTEM AUDIO MULTI-MELODI (WEB AUDIO API + FALLBACK MP3)
+     * =========================================================================
+     */
+    class MusicBoxPlayer {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timerId = null;
+        this.noteIndex = 0;
+        this.mode = 'hbd';
+        this.mp3Element = document.getElementById('customMp3Audio');
+        this.usingMp3 = false;
+
+        const N = {
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+          G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99
+        };
+
+        this.melodies = {
+          hbd: {
+            tempo: 460,
+            wave: 'sine',
+            notes: [
+              [N.C4, 0.75], [N.C4, 0.25], [N.D4, 1], [N.C4, 1], [N.F4, 1], [N.E4, 2],
+              [N.C4, 0.75], [N.C4, 0.25], [N.D4, 1], [N.C4, 1], [N.G4, 1], [N.F4, 2],
+              [N.C4, 0.75], [N.C4, 0.25], [N.C5, 1], [N.A4, 1], [N.F4, 1], [N.E4, 1], [N.D4, 2],
+              [N.Bb4, 0.75], [N.Bb4, 0.25], [N.A4, 1], [N.F4, 1], [N.G4, 1], [N.F4, 2.5]
+            ]
+          },
+          romantic: {
+            tempo: 540,
+            wave: 'sine',
+            notes: [
+              [N.E4, 1], [N.G4, 1], [N.C5, 1.5], [N.B4, 0.5], [N.A4, 1], [N.G4, 1.5],
+              [N.F4, 1], [N.A4, 1], [N.D5, 1.5], [N.C5, 0.5], [N.B4, 1], [N.G4, 1.5],
+              [N.E4, 1], [N.G4, 1], [N.E5, 1.5], [N.D5, 0.5], [N.C5, 1], [N.A4, 1],
+              [N.G4, 1.5], [N.B4, 0.5], [N.C5, 2.5]
+            ]
+          },
+          chimes: {
+            tempo: 390,
+            wave: 'triangle',
+            notes: [
+              [N.C5, 0.75], [N.E5, 0.75], [N.G5, 1], [N.E5, 0.75], [N.C5, 0.75], [N.D5, 1.5],
+              [N.D5, 0.75], [N.B4, 0.75], [N.G4, 1], [N.B4, 0.75], [N.D5, 0.75], [N.C5, 1.8],
+              [N.E5, 0.75], [N.G5, 0.75], [N.E5, 0.75], [N.C5, 0.75], [N.A4, 1], [N.C5, 1], [N.G4, 2]
+            ]
+          }
+        };
+      }
+
+      configure(musicType, mp3Url) {
+        this.stop();
+        this.noteIndex = 0;
+        this.mode = musicType || 'hbd';
+        this.usingMp3 = false;
+
+        if (this.mode === 'mp3' && mp3Url && mp3Url.trim() !== '') {
+          this.mp3Element.src = mp3Url.trim();
+        } else {
+          this.mp3Element.removeAttribute('src');
+        }
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, durationSec, waveType) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const oscHarmonic = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = waveType || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        oscHarmonic.type = 'triangle';
+        oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+        const harmonicGain = this.ctx.createGain();
+        harmonicGain.gain.setValueAtTime(0.055, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.65);
+
+        osc.connect(gain);
+        oscHarmonic.connect(harmonicGain);
+        harmonicGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        oscHarmonic.start(now);
+        osc.stop(now + durationSec + 0.7);
+        oscHarmonic.stop(now + durationSec + 0.7);
+      }
+
+      playSparkleChime() {
+        try {
+          this.initContext();
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            setTimeout(() => {
+              if (!this.ctx) return;
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.6);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.65);
+            }, idx * 90);
+          });
+        } catch (err) {
+          console.warn('Audio chime dilewati:', err);
+        }
+      }
+
+      scheduleNextNote() {
+        if (!this.isPlaying || this.usingMp3) return;
+        const preset = this.melodies[this.mode] || this.melodies.hbd;
+        const [freq, beats] = preset.notes[this.noteIndex];
+        const durationSec = (beats * preset.tempo) / 1000;
+
+        this.playTone(freq, durationSec, preset.wave);
+
+        this.noteIndex = (this.noteIndex + 1) % preset.notes.length;
+        const pauseExtra = this.noteIndex === 0 ? 1100 : 0;
+
+        this.timerId = setTimeout(() => {
+          this.scheduleNextNote();
+        }, beats * preset.tempo + pauseExtra);
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+
+        if (this.mode === 'mp3' && this.mp3Element.src) {
+          this.usingMp3 = true;
+          this.mp3Element.play()
+            .then(() => {
+              this.updateUI();
+            })
+            .catch(() => {
+              // Fallback otomatis ke melodi kotak musik bawaan jika MP3 gagal
+              this.usingMp3 = false;
+              this.mode = 'hbd';
+              this.initContext();
+              this.scheduleNextNote();
+              this.updateUI();
+            });
+          this.updateUI();
+          return;
+        }
+
+        try {
+          this.usingMp3 = false;
+          this.initContext();
+          this.scheduleNextNote();
+          this.updateUI();
+        } catch (err) {
+          console.warn('Gagal memulai musik:', err);
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+        if (this.mp3Element && !this.mp3Element.paused) {
+          this.mp3Element.pause();
+        }
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+      }
+
+      updateUI() {
+        const btn = document.getElementById('audioToggleBtn');
+        const text = document.getElementById('audioStatusText');
+        const disc = document.getElementById('musicDisc');
+
+        if (this.isPlaying) {
+          text.textContent = 'Musik Menyala';
+          disc.classList.add('spin-music');
+        } else {
+          text.textContent = 'Musik Dijeda';
+          disc.classList.remove('spin-music');
+        }
+      }
+    }
+
+    const musicPlayer = new MusicBoxPlayer();
+
+    /**
+     * =========================================================================
+     * 5. ANIMASI HUJAN KELOPAK BUNGA WARNA-WARNI (HTML5 CANVAS)
+     * =========================================================================
+     */
+    const canvas = document.getElementById('flowerCanvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+    let petalAnimationActive = false;
+
+    const petalPalette = [
+      '#c084fc', '#f472b6', '#fde047', '#fdba74',
+      '#93c5fd', '#e879f9', '#fbcfe8'
+    ];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class FlowerPetal {
+      constructor(burstMode = false) {
+        this.reset(burstMode);
+      }
+
+      reset(burstMode = false) {
+        this.color = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+        this.size = Math.random() * 9 + 7;
+        this.swaySpeed = Math.random() * 0.025 + 0.01;
+        this.swayAngle = Math.random() * Math.PI * 2;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+        this.flip = Math.random() * Math.PI;
+        this.flipSpeed = Math.random() * 0.04 + 0.015;
+        this.opacity = Math.random() * 0.35 + 0.65;
+
+        if (burstMode) {
+          this.x = canvas.width / 2 + (Math.random() - 0.5) * 140;
+          this.y = canvas.height / 2 + (Math.random() - 0.5) * 90;
+          const angle = Math.random() * Math.PI * 2;
+          const force = Math.random() * 7 + 2.5;
+          this.vx = Math.cos(angle) * force;
+          this.vy = Math.sin(angle) * force - 3.5;
+          this.gravity = 0.08;
+          this.isBurst = true;
+        } else {
+          this.x = Math.random() * canvas.width;
+          this.y = -25 - Math.random() * canvas.height * 0.6;
+          this.vx = (Math.random() - 0.5) * 1.1;
+          this.vy = Math.random() * 1.6 + 1.1;
+          this.gravity = 0;
+          this.isBurst = false;
+        }
+      }
+
+      update() {
+        if (this.isBurst) {
+          this.vy += this.gravity;
+          this.vx *= 0.985;
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.vy > 1.8) {
+            this.isBurst = false;
+          }
+        } else {
+          this.swayAngle += this.swaySpeed;
+          this.x += Math.sin(this.swayAngle) * 1.15 + this.vx * 0.3;
+          this.y += this.vy;
+        }
+
+        this.rotation += this.rotationSpeed;
+        this.flip += this.flipSpeed;
+
+        if (this.y > canvas.height + 30) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(this.flip))));
+        ctx.globalAlpha = this.opacity;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.bezierCurveTo(
+          this.size * 0.95, -this.size * 0.6,
+          this.size * 0.85, this.size * 0.7,
+          0, this.size
+        );
+        ctx.bezierCurveTo(
+          -this.size * 0.85, this.size * 0.7,
+          -this.size * 0.95, -this.size * 0.6,
+          0, -this.size
+        );
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function startFlowerShower() {
+      petals = [];
+      const burstCount = window.innerWidth < 640 ? 35 : 55;
+      const rainCount = window.innerWidth < 640 ? 40 : 65;
+
+      for (let i = 0; i < burstCount; i++) petals.push(new FlowerPetal(true));
+      for (let i = 0; i < rainCount; i++) petals.push(new FlowerPetal(false));
+
+      if (!petalAnimationActive) {
+        petalAnimationActive = true;
+        animatePetals();
+      }
+    }
+
+    function stopFlowerShower() {
+      petalAnimationActive = false;
+      petals = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function animatePetals() {
+      if (!petalAnimationActive) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < petals.length; i++) {
+        petals[i].update();
+        petals[i].draw();
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDER GALERI POLAROID & EFEK MENGETIK (TYPEWRITER)
+     * =========================================================================
+     */
+    const photoModal = document.getElementById('photoModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+
+    function renderPolaroidGallery(photos) {
+      const grid = document.getElementById('polaroidGrid');
+      const header = document.getElementById('memoriesHeader');
+      grid.innerHTML = '';
+
+      if (!photos || photos.length === 0) {
+        header.classList.add('hidden-view');
+        grid.classList.add('hidden-view');
+        return;
+      }
+
+      header.classList.remove('hidden-view');
+      grid.classList.remove('hidden-view');
+
+      const rotations = ['-rotate-2', 'rotate-2', 'rotate-1', '-rotate-1'];
+
+      photos.forEach((photo, idx) => {
+        const figure = document.createElement('figure');
+        figure.className = `polaroid-card ${rotations[idx % rotations.length]}`;
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'aspect-[4/3] w-full overflow-hidden rounded-lg bg-purple-100';
+
+        const img = document.createElement('img');
+        img.src = photo.url;
+        img.alt = photo.caption || `Kenangan ${idx + 1}`;
+        img.className = 'w-full h-full object-cover transition-transform duration-500 hover:scale-105';
+        img.loading = 'lazy';
+        img.onerror = function () {
+          this.src = `https://placehold.co/600x450/4c1d95/fde68a?text=Kenangan+${idx + 1}`;
+        };
+
+        const caption = document.createElement('figcaption');
+        caption.className = 'mt-3 text-center font-serif italic text-base sm:text-lg text-purple-950 font-semibold';
+        caption.textContent = `"${photo.caption || 'Momen indah yang selalu dikenang ✨'}"`;
+
+        imgWrapper.appendChild(img);
+        figure.appendChild(imgWrapper);
+        figure.appendChild(caption);
+
+        figure.addEventListener('click', () => {
+          modalImage.src = img.src;
+          modalCaption.textContent = photo.caption || '';
+          photoModal.classList.remove('hidden-view');
+        });
+
+        grid.appendChild(figure);
+      });
+    }
+
+    let typingTimeout = null;
+    let isTypingFinished = false;
+
+    function revealMemoriesGallery() {
+      if (isTypingFinished) return;
+      isTypingFinished = true;
+
+      document.getElementById('skipTypingBtn').classList.add('hidden-view');
+
+      const memoriesSection = document.getElementById('memoriesSection');
+      memoriesSection.classList.remove('gallery-hidden');
+      memoriesSection.classList.add('gallery-visible');
+
+      setTimeout(() => {
+        memoriesSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 350);
+    }
+
+    function startTypewriterEffect() {
+      const container = document.getElementById('typedMessageContainer');
+      container.innerHTML = '';
+      isTypingFinished = false;
+
+      const fullText = activeCardConfig.message;
+      let charIndex = 0;
+
+      const textSpan = document.createElement('span');
+      const cursorSpan = document.createElement('span');
+      cursorSpan.className = 'typing-cursor';
+
+      container.appendChild(textSpan);
+      container.appendChild(cursorSpan);
+
+      function typeNextChar() {
+        if (isTypingFinished) return;
+
+        if (charIndex < fullText.length) {
+          const currentChar = fullText.charAt(charIndex);
+          textSpan.textContent += currentChar;
+          charIndex++;
+
+          let delay = 32;
+          if (currentChar === '.' || currentChar === '!') delay = 250;
+          else if (currentChar === ',') delay = 130;
+          else if (currentChar === '\n') delay = 210;
+
+          typingTimeout = setTimeout(typeNextChar, delay);
+        } else {
+          setTimeout(() => {
+            cursorSpan.remove();
+            revealMemoriesGallery();
+          }, 500);
+        }
+      }
+
+      typeNextChar();
+    }
+
+    function skipTypewriter() {
+      if (typingTimeout) clearTimeout(typingTimeout);
+      const container = document.getElementById('typedMessageContainer');
+      container.innerHTML = '';
+      const textSpan = document.createElement('span');
+      textSpan.textContent = activeCardConfig.message;
+      container.appendChild(textSpan);
+      revealMemoriesGallery();
+    }
+
+    /**
+     * =========================================================================
+     * 7. PENGATURAN TAMPILAN MODE PENERIMA & MODE CREATOR STUDIO
+     * =========================================================================
+     */
+    const creatorStage = document.getElementById('creatorStage');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const greetingStage = document.getElementById('greetingStage');
+    const envelopeBox = document.getElementById('envelopeBox');
+    let hasOpened = false;
+
+    function applyConfigToCard(config, previewFlag = false) {
+      activeCardConfig = config;
+      isPreviewMode = previewFlag;
+
+      const cleanName = (config.name || '').trim();
+      const titleText = cleanName && cleanName.toLowerCase() !== 'kamu yang spesial'
+        ? `Untuk ${cleanName}`
+        : 'Untuk Kamu yang Spesial';
+
+      document.title = `Selamat Ulang Tahun ${cleanName ? '— ' + cleanName : ''}`;
+      document.getElementById('envelopeRecipient').textContent = titleText;
+      document.getElementById('cardRecipientSubtitle').textContent = titleText;
+
+      musicPlayer.configure(config.musicType, config.mp3Url);
+      renderPolaroidGallery(config.photos);
+
+      // Reset state amplop
+      if (typingTimeout) clearTimeout(typingTimeout);
+      hasOpened = false;
+      isTypingFinished = false;
+      envelopeBox.classList.remove('is-open');
+      document.getElementById('tapInstruction').style.opacity = '1';
+      document.getElementById('skipTypingBtn').classList.remove('hidden-view');
+      document.getElementById('audioToggleBtn').classList.add('hidden-view');
+
+      const memoriesSection = document.getElementById('memoriesSection');
+      memoriesSection.classList.remove('gallery-visible');
+      memoriesSection.classList.add('gallery-hidden');
+
+      // Tampilkan tombol kembali edit jika dalam Mode Pratinjau
+      const previewBanner = document.getElementById('previewBanner');
+      if (previewFlag) {
+        previewBanner.classList.remove('hidden-view');
+      } else {
+        previewBanner.classList.add('hidden-view');
+      }
+
+      creatorStage.classList.add('hidden-view');
+      greetingStage.classList.add('hidden-view');
+      envelopeStage.classList.remove('hidden-view');
+      envelopeStage.style.opacity = '1';
+      envelopeStage.style.transform = 'scale(1)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEnvelopeExperience() {
+      if (hasOpened) return;
+      hasOpened = true;
+
+      envelopeBox.classList.add('is-open');
+      document.getElementById('tapInstruction').style.opacity = '0';
+
+      startFlowerShower();
+      musicPlayer.playSparkleChime();
+      document.getElementById('audioToggleBtn').classList.remove('hidden-view');
+
+      setTimeout(() => {
+        musicPlayer.start();
+      }, 450);
+
+      setTimeout(() => {
+        envelopeStage.style.opacity = '0';
+        envelopeStage.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+          envelopeStage.classList.add('hidden-view');
+          greetingStage.classList.remove('hidden-view');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          startTypewriterEffect();
+        }, 550);
+      }, 1150);
+    }
+
+    /**
+     * =========================================================================
+     * 8. INISIALISASI FORM CREATOR STUDIO & GENERATOR LINK
+     * =========================================================================
+     */
+    function initCreatorStudioForm() {
+      document.getElementById('inputRecipient').value = '';
+      document.getElementById('inputMessage').value = DEFAULT_CONFIG.message;
+
+      const photoContainer = document.getElementById('photoInputsContainer');
+      photoContainer.innerHTML = '';
+
+      DEFAULT_CONFIG.photos.forEach((photo, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-royal-950/55 border border-purple-300/15 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-purple-300 font-medium">
+            <span>Foto #${idx + 1}</span>
+          </div>
+          <input
+            type="url"
+            data-photo-url="${idx}"
+            value="${photo.url}"
+            placeholder="URL Foto (https://...)"
+            class="studio-input text-xs sm:text-sm py-2"
+          />
+          <input
+            type="text"
+            data-photo-caption="${idx}"
+            value="${photo.caption}"
+            maxlength="80"
+            placeholder="Keterangan singkat foto..."
+            class="studio-input text-xs sm:text-sm py-2"
+          />
+        `;
+        photoContainer.appendChild(row);
+      });
+    }
+
+    function readCreatorFormConfig() {
+      const nameVal = document.getElementById('inputRecipient').value.trim() || 'Kamu yang Spesial';
+      const msgVal = document.getElementById('inputMessage').value.trim() || DEFAULT_CONFIG.message;
+      const musicTypeVal = document.getElementById('inputMusicPreset').value;
+      const mp3UrlVal = document.getElementById('inputMp3Url').value.trim();
+
+      const photos = [];
+      for (let i = 0; i < 4; i++) {
+        const urlInput = document.querySelector(`[data-photo-url="${i}"]`);
+        const capInput = document.querySelector(`[data-photo-caption="${i}"]`);
+        if (urlInput && urlInput.value.trim() !== '') {
+          photos.push({
+            url: urlInput.value.trim(),
+            caption: (capInput && capInput.value.trim()) || `Kenangan #${i + 1} ✨`
+          });
+        }
+      }
+
+      return {
+        name: nameVal,
+        message: msgVal,
+        musicType: musicTypeVal,
+        mp3Url: mp3UrlVal,
+        photos: photos
+      };
+    }
+
+    function copyTextToClipboard(text) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('✨ Link kartu ucapan berhasil disalin!');
+      } catch (err) {
+        showToast('Silakan salin link dari kotak di bawah.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Event Listener Studio
+    document.getElementById('inputMusicPreset').addEventListener('change', (e) => {
+      const mp3Wrapper = document.getElementById('mp3UrlWrapper');
+      if (e.target.value === 'mp3') {
+        mp3Wrapper.classList.remove('hidden-view');
+      } else {
+        mp3Wrapper.classList.add('hidden-view');
+      }
+    });
+
+    document.getElementById('clearPhotosBtn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        const urlInput = document.querySelector(`[data-photo-url="${i}"]`);
+        const capInput = document.querySelector(`[data-photo-caption="${i}"]`);
+        if (urlInput) urlInput.value = '';
+        if (capInput) capInput.value = '';
+      }
+      showToast('Semua slot foto dikosongkan.');
+    });
+
+    document.getElementById('previewCardBtn').addEventListener('click', () => {
+      const formConfig = readCreatorFormConfig();
+      applyConfigToCard(formConfig, true);
+    });
+
+    document.getElementById('backToStudioBtn').addEventListener('click', () => {
+      musicPlayer.stop();
+      stopFlowerShower();
+      envelopeStage.classList.add('hidden-view');
+      greetingStage.classList.add('hidden-view');
+      document.getElementById('audioToggleBtn').classList.add('hidden-view');
+      document.getElementById('previewBanner').classList.add('hidden-view');
+      creatorStage.classList.remove('hidden-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('creatorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formConfig = readCreatorFormConfig();
+      const encodedData = encodeConfigToBase64(formConfig);
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareableUrl = `${baseUrl}?data=${encodedData}`;
+
+      const shareBox = document.getElementById('shareResultBox');
+      const urlField = document.getElementById('generatedShareUrl');
+      const waBtn = document.getElementById('shareWhatsappBtn');
+
+      urlField.value = shareableUrl;
+      shareBox.classList.remove('hidden-view');
+
+      const waText = `Ada kejutan kartu ucapan ulang tahun spesial untukmu! Buka di sini ya 💜✨:\n${shareableUrl}`;
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+      copyTextToClipboard(shareableUrl);
+      shareBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('copyLinkAgainBtn').addEventListener('click', () => {
+      const urlVal = document.getElementById('generatedShareUrl').value;
+      if (urlVal) copyTextToClipboard(urlVal);
+    });
+
+    document.getElementById('openGeneratedLinkBtn').addEventListener('click', () => {
+      const urlVal = document.getElementById('generatedShareUrl').value;
+      if (urlVal) window.location.href = urlVal;
+    });
+
+    // Event Listener Kartu Penerima
+    envelopeBox.addEventListener('click', openEnvelopeExperience);
+    envelopeBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelopeExperience();
+      }
+    });
+
+    document.getElementById('audioToggleBtn').addEventListener('click', () => {
+      musicPlayer.toggle();
+    });
+
+    document.getElementById('skipTypingBtn').addEventListener('click', skipTypewriter);
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      musicPlayer.stop();
+      applyConfigToCard(activeCardConfig, isPreviewMode);
+    });
+
+    document.getElementById('createOwnCardBtn').addEventListener('click', () => {
+      musicPlayer.stop();
+      stopFlowerShower();
+      // Bersihkan parameter URL agar masuk ke Mode Pembuat
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+
+      envelopeStage.classList.add('hidden-view');
+      greetingStage.classList.add('hidden-view');
+      document.getElementById('audioToggleBtn').classList.add('hidden-view');
+      document.getElementById('previewBanner').classList.add('hidden-view');
+      creatorStage.classList.remove('hidden-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Modal Lightbox Foto
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      photoModal.classList.add('hidden-view');
+    });
+
+    photoModal.addEventListener('click', (e) => {
+      if (e.target === photoModal) {
+        photoModal.classList.add('hidden-view');
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 9. ROUTING AWAL BERDASARKAN PARAMETER URL (?data=... ATAU ?to=...)
+     * =========================================================================
+     */
+    (function bootstrapApp() {
+      initCreatorStudioForm();
+
+      const params = new URLSearchParams(window.location.search);
+      const dataParam = params.get('data');
+      const toParam = params.get('to');
+
+      if (dataParam) {
+        const decoded = decodeConfigFromBase64(dataParam);
+        if (decoded) {
+          applyConfigToCard(decoded, false);
+          return;
+        }
+      }
+
+      if (toParam && toParam.trim() !== '') {
+        const simpleConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        simpleConfig.name = toParam.trim();
+        applyConfigToCard(simpleConfig, false);
+        return;
+      }
+
+      // Tanpa parameter -> Tampilkan Creator Studio (Mode Pembuat)
+      creatorStage.classList.remove('hidden-view');
+    })();
+  </script>
+</body>
+</html>
